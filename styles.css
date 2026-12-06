@@ -2286,18 +2286,22 @@ body[data-page="contact.html"] {
   position: absolute;
   inset: 0;
   z-index: 1;
-  display: grid;
-  place-items: center;
   pointer-events: none;
   opacity: 0;
   transform: scale(.92);
+  transform-origin: center;
   transition: transform .45s cubic-bezier(.2,.75,.2,1), opacity .35s ease;
 }
 #barista-rafa .barista-cover-lift img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   display: block;
   width: auto;
   height: 78%;
   max-width: 68%;
+  max-height: 78%;
   object-fit: contain;
   aspect-ratio: 1;
   border-radius: 50%;
