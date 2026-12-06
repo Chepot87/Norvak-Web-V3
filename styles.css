@@ -2321,3 +2321,51 @@ body[data-page="contact.html"] {
   #barista-rafa .barista-cover-base, #barista-rafa .barista-cover-lift { transition: none; transform: none; }
   #barista-rafa .barista-brand-cover:is(:hover,:focus-visible) > .barista-cover-base { transform: none; }
 }
+
+/* Red Muse: centered original brand mark, matching Barista Rafa's hover. */
+#red-muse .red-muse-brand-cover {
+  display: block;
+  isolation: isolate;
+  cursor: pointer;
+}
+#red-muse .red-muse-brand-cover > img {
+  object-position: center;
+  transition: filter .4s ease, transform .45s ease;
+}
+#red-muse .red-muse-cover-lift {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(.92);
+  transform-origin: center;
+  transition: transform .45s cubic-bezier(.2,.75,.2,1), opacity .35s ease;
+}
+#red-muse .red-muse-cover-lift img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: auto;
+  height: 78%;
+  max-width: 68%;
+  max-height: 78%;
+  object-fit: contain;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 12px 20px #0009);
+}
+#red-muse .red-muse-brand-cover:is(:hover,:focus-visible) > img {
+  filter: brightness(.47) saturate(.85);
+  transform: scale(1.045);
+}
+#red-muse .red-muse-brand-cover:is(:hover,:focus-visible) .red-muse-cover-lift {
+  opacity: 1;
+  transform: scale(1);
+}
+#red-muse .red-muse-brand-cover .project-kind { z-index: 2; }
+#red-muse .red-muse-brand-cover:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  #red-muse .red-muse-brand-cover > img, #red-muse .red-muse-cover-lift { transition: none; transform: none; }
+  #red-muse .red-muse-brand-cover:is(:hover,:focus-visible) > img { transform: none; }
+}
