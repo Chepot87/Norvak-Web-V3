@@ -4,7 +4,9 @@
 
 **Name:** Norvak Web  
 **Voice:** Direct, personal, creative, and easy to understand.  
-**Tagline:** Beautiful. Simple. Effective.
+**Tagline:** Simple. Effective. Beautiful.
+
+**Cultural signature (optional):** Cero revolú. Use as a subtle, separate detail on Norvak Web V3 and Norvak Links V2; do not require it across other projects.
 
 ## Palette
 
@@ -37,6 +39,6 @@ Premium websites built for a world that moves fast. Norvak creates sites that lo
 
 Respect the visitor’s time: concise copy, purposeful sections, readable typography, generous spacing, and restrained motion. Every element should help someone understand the business or take the next step. Avoid clutter and unsupported claims about results or delivery speed.
 
-**Spanish tagline:** Diseño atractivo. Simple. Eficaz.
+**Language rule:** Keep the official tagline in English (Simple. Effective. Beautiful.) in every language. Do not translate or reorder it.
 
 **Pitch:** People have no time to waste. Norvak builds premium websites that get straight to the point: beautiful design, effortless access, and a clear path to action.
