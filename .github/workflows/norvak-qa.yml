@@ -1,0 +1,106 @@
+name: Norvak QA
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-qa:
+    name: Norvak static QA
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check local HTML and CSS references
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+          import re, sys
+
+          root = Path.cwd().resolve()
+          site_host = 'chepot87.github.io'
+          site_prefix = '/Norvak-Web-V3/'
+          errors = []
+          documents = {}
+
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.ids = set()
+                  self.links = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  line = self.getpos()[0]
+                  if attrs.get('id'):
+                      value = attrs['id']
+                      if value in self.ids:
+                          errors.append(f'{self.path}:{line}: duplicate id {value}')
+                      self.ids.add(value)
+                  if tag == 'a' and attrs.get('name'):
+                      self.ids.add(attrs['name'])
+                  for key in ('href', 'src', 'poster'):
+                      if attrs.get(key):
+                          self.links.append((line, attrs[key]))
+
+          for path in sorted(root.rglob('*.html')):
+              if '.git' in path.relative_to(root).parts:
+                  continue
+              page = Page()
+              page.path = path.relative_to(root)
+              page.feed(path.read_text(encoding='utf-8'))
+              documents[path] = page
+
+          def check(source, line, raw):
+              u = urlsplit(raw.strip())
+              if u.scheme and u.scheme not in ('http', 'https'):
+                  return
+              if u.netloc:
+                  if u.netloc.lower() != site_host or not u.path.startswith(site_prefix):
+                      return
+                  target = root / unquote(u.path[len(site_prefix):])
+              elif u.path.startswith(site_prefix):
+                  target = root / unquote(u.path[len(site_prefix):])
+              elif u.path.startswith('/'):
+                  errors.append(f'{source.relative_to(root)}:{line}: root-relative URL outside project: {raw}')
+                  return
+              elif u.path:
+                  target = source.parent / unquote(u.path)
+              else:
+                  target = source
+              target = target.resolve()
+              if target.is_dir():
+                  target = target / 'index.html'
+              if not target.is_relative_to(root) or not target.is_file():
+                  errors.append(f'{source.relative_to(root)}:{line}: missing resource {raw}')
+              elif u.fragment and target in documents and unquote(u.fragment) not in documents[target].ids:
+                  errors.append(f'{source.relative_to(root)}:{line}: missing anchor {raw}')
+
+          for path, page in documents.items():
+              for line, raw in page.links:
+                  check(path, line, raw)
+
+          for path in sorted(root.rglob('*.css')):
+              if '.git' in path.relative_to(root).parts:
+                  continue
+              css = re.sub(r'/\*.*?\*/', '', path.read_text(encoding='utf-8'), flags=re.S)
+              for match in re.finditer(r'url\(\s*([\'"]?)(.*?)\1\s*\)', css, re.I):
+                  check(path, css.count('\n', 0, match.start()) + 1, match.group(2))
+
+          print(f'Checked {len(documents)} HTML pages and local CSS references.')
+          for error in errors:
+              print(error)
+          sys.exit(bool(errors))
+          PY
+      - name: Validate JavaScript syntax
+        run: node --check script.js
