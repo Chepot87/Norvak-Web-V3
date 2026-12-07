@@ -71,6 +71,7 @@ const serviceNames = {
   "02": ["Refresh an existing website", "Renovar una web existente"],
   "03": ["Launch or maintenance", "Publicación o mantenimiento"],
   "04": ["Let’s figure it out together", "Vamos a definirlo juntos"],
+  "05": ["A custom digital tool", "Una herramienta digital a medida"],
 };
 if (form) {
   const query = new URLSearchParams(window.location.search).get("service");
@@ -82,8 +83,8 @@ function composeBrief(data) {
       ? ["Nombre", "Email", "Negocio / proyecto", "Servicio", "Idea"]
       : ["Name", "Email", "Business / project", "Service", "Idea"];
   const greeting = choose(
-    "Hello José, I’d like to discuss a website project.",
-    "Hola José, me gustaría hablar de un proyecto web.",
+    "Hello José, I’d like to discuss a project.",
+    "Hola José, me gustaría hablar de un proyecto.",
   );
   const service = serviceNames[data.service] || serviceNames["04"];
   const rows = [`${labels[0]}: ${data.name}`];
