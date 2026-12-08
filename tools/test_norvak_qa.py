@@ -107,6 +107,17 @@ class Checks(unittest.TestCase):
         self.write("index.html", "<footer><span data-en='Simple.' data-es='Simple.'>Simple.</span></footer>")
         self.assertEqual(self.result()["errors"], [])
 
+    def test_brand_with_other_footer_copy(self):
+        self.config["branding"] = {"index.html": {"footer": [["Simple.", "Simple."]]}}
+        self.write("index.html", "<footer><span data-en='Simple.' data-es='Simple.'>Simple.</span>"
+                   "<span data-en='Florida' data-es='Florida'>Florida</span></footer>")
+        self.assertEqual(self.result()["errors"], [])
+
+    def test_brand_missing(self):
+        self.config["branding"] = {"index.html": {"footer": [["Effective.", "Eficaz."]]}}
+        self.write("index.html", "<footer>Other copy</footer>")
+        self.rejects("incorrect bilingual slogan")
+
     def test_brand_wrong_translation(self):
         self.config["branding"] = {"index.html": {"footer": [["Effective.", "Eficaz."]]}}
         self.write("index.html", "<footer><span data-en='Effective.' data-es='Wrong.'>Effective.</span></footer>")

@@ -76,9 +76,11 @@ class Page(HTMLParser):
         if tag == "meta" and (a.get("property") or a.get("name") or "").lower() in META_IMAGES:
             if a.get("content"):
                 self.refs.append((line, a["content"]))
-        if self.context and tag == "span" and "data-en" in a and "data-es" in a:
-            record = [a["data-en"], a["data-es"], ""]
-            self.brand[self.context[-1]].append(record)
+        if tag == "span":
+            record = None
+            if self.context and "data-en" in a and "data-es" in a:
+                record = [a["data-en"], a["data-es"], ""]
+                self.brand[self.context[-1]].append(record)
             self.capture.append(record)
         if a.get("style"):
             self.refs.extend((line, next(x for x in m.groups() if x is not None))
@@ -98,7 +100,8 @@ class Page(HTMLParser):
         if self.context:
             self.text[self.context[-1]] += data
         for item in self.capture:
-            item[2] += data
+            if item is not None:
+                item[2] += data
 
 
 def project_files(root):
@@ -193,12 +196,16 @@ def audit(root, config, check_js=True):
                 if expected not in page.text["h1"]:
                     errors.append(f"{name}: missing cultural signature")
                 continue
-            actual = page.brand[scope]
+            # The footer also contains unrelated bilingual copy (location, etc.).
+            # Match slogan elements by either approved language; missing or wrong
+            # pairs still fail, without treating other footer copy as a slogan.
+            en = {r[0] for r in expected}
+            es = {r[1] for r in expected}
+            actual = [r for r in page.brand[scope] if r[0] in en or r[1] in es]
             pairs = [[r[0], r[1]] for r in actual]
             if pairs != expected or any(r[2].strip() != r[0] for r in actual):
                 errors.append(f"{name}: incorrect bilingual slogan or English fallback in {scope}")
-    js_files = [p for p in files if p.suffix.lower() in JS_SUFFIXES
-                and not p.relative_to(root).parts[0] == "tools"]
+    js_files = [p for p in files if p.suffix.lower() in JS_SUFFIXES]
     if check_js:
         for path in js_files:
             result = subprocess.run(["node", "--check", str(path)], capture_output=True, text=True)
