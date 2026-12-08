@@ -1,0 +1,18 @@
+{
+  "site_host": "chepot87.github.io",
+  "site_prefix": "/Respiro-y-Renuevo/",
+  "required_pages": [
+    "index.html",
+    "retiros-y-eventos.html",
+    "experiencias-privadas.html",
+    "nosotros.html",
+    "contacto.html"
+  ],
+  "forbidden_links": [
+    "https://chepot87.github.io/Norvak-Links/"
+  ],
+  "template_roots": {
+    "templates/header.html": ".",
+    "templates/footer.html": "."
+  }
+}
