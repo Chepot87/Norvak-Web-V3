@@ -14,7 +14,7 @@ This repository contains the editable source for the third version of my portfol
 
 The existing five-page Norvak website has been imported as the starting point for V3, including its styles, bilingual interactions, project images, transparent logo assets, and self-hosted font. Further design changes can now be made directly in this repository.
 
-V3 is the primary client-facing website. The earlier ChatGPT-hosted preview is a separate deployment and is no longer the address to promote. Norvak-Links should send visitors to the GitHub Pages address above.
+V3 is the primary client-facing website. The earlier ChatGPT-hosted preview is a separate deployment and is no longer the address to promote. [Norvak Links V2](https://chepot87.github.io/Norvak-Links-V2/) is the current hub and points to V3; V3 links back to the hub. Earlier versions are historical.
 
 ## Included features
 
@@ -75,7 +75,14 @@ Language preference is stored locally in the visitor’s browser. This static si
 
 ## Verification
 
-Before pushing changes, check internal links and asset paths, run `node --check script.js` if Node.js is available, and review the affected interactions. Check desktop and mobile layouts, keyboard navigation, and both languages before launch. A fresh visual review and external delivery check remain outstanding; see the [roadmap](docs/ROADMAP.md).
+Before opening a pull request, run Norvak QA:
+
+```sh
+python3 -m unittest discover -s tools -p 'test_norvak_qa.py' -v
+python3 tools/norvak_qa.py
+```
+
+Review affected interactions, desktop/mobile layouts, keyboard navigation and both languages. External availability and message delivery require separate checks. See [QA scope](docs/QA.md).
 
 Page canonical URLs and social metadata use the V3 GitHub Pages address. Keep them aligned if the production domain changes.
 
@@ -88,7 +95,7 @@ Page canonical URLs and social metadata use the V3 GitHub Pages address. Keep th
 
 ## Keeping the portfolio current
 
-- Feature Red Muse V2, App Rafa, and Piñata Paradise on Home; keep Respiro clearly labeled as a development preview on Work.
+- Keep Home focused and maintain the complete portfolio on Work. Describe client reconstructions and prototypes accurately; Property Manager's paused beta is not production-ready.
 - Before updating a project summary, read its current source and README, check the published demo, and preserve both English and Spanish copy.
 - Link to one selected version per project; do not promote legacy Norvak versions or duplicate demos as separate projects.
 - Recheck booking and contact configuration before describing a demo as a live business service.
@@ -105,3 +112,7 @@ For project inquiries, email **norvakweb@gmail.com**.
 ## Usage and attribution
 
 No open-source license has been selected for this project. Brand artwork and project imagery are not offered as reusable assets. Any third-party fonts or other assets added during development will retain their license and attribution information.
+
+## Discovery
+
+The project sitemap lists the five canonical pages. The project-path `robots.txt` points to it; crawlers read robots rules at the hostname root, not a project subdirectory. Hostname-wide policy is outside this repository.
