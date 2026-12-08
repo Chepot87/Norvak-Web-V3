@@ -125,6 +125,21 @@ def audit(root, config, check_js=True):
     def rel(path):
         return path.relative_to(root).as_posix()
 
+    # Explicit project settings: templates are included in root-level HTML pages;
+    # declared SPA fragments belong to a specific entry page, not all pages.
+    template_roots = config.get("template_roots", {})
+    dynamic_routes = config.get("dynamic_routes", {})
+    for template, directory in template_roots.items():
+        if not (root / template).is_file():
+            errors.append(f"Configured template missing: {template}")
+        resolved = (root / directory).resolve()
+        if not resolved.is_relative_to(root) or not resolved.is_dir():
+            errors.append(f"Invalid template root: {template} -> {directory}")
+    for entry, routes in dynamic_routes.items():
+        if not (root / entry).is_file() or not isinstance(routes, list) or not all(
+                isinstance(route, str) and route and not route.startswith("#") for route in routes):
+            errors.append(f"Invalid dynamic route configuration: {entry}")
+
     def check(source, line, raw):
         nonlocal local_count
         raw = raw.strip()
@@ -153,7 +168,8 @@ def audit(root, config, check_js=True):
             errors.append(f"{rel(source)}:{line}: root-relative URL outside project {raw}")
             return
         elif u.path:
-            target = source.parent / unquote(u.path)
+            context = root / template_roots[rel(source)] if rel(source) in template_roots else source.parent
+            target = context / unquote(u.path)
         else:
             target = source
         local_count += 1
@@ -162,8 +178,10 @@ def audit(root, config, check_js=True):
             target = target / "index.html"
         if not target.is_relative_to(root) or not target.is_file():
             errors.append(f"{rel(source)}:{line}: missing resource {raw}")
-        elif u.fragment and target in documents and unquote(u.fragment) not in documents[target].anchors:
-            errors.append(f"{rel(source)}:{line}: missing anchor {raw}")
+        elif u.fragment and target in documents:
+            fragment = unquote(u.fragment)
+            if fragment not in documents[target].anchors and fragment not in dynamic_routes.get(rel(target), []):
+                errors.append(f"{rel(source)}:{line}: missing anchor {raw}")
 
     for path in files:
         if path.suffix.lower() == ".html":

@@ -1,0 +1,18 @@
+{
+  "site_host": "chepot87.github.io",
+  "site_prefix": "/my-day-by-chepo/",
+  "required_pages": [
+    "index.html"
+  ],
+  "forbidden_links": [
+    "https://chepot87.github.io/Norvak-Links/"
+  ],
+  "dynamic_routes": {
+    "index.html": [
+      "day",
+      "week",
+      "routine",
+      "settings"
+    ]
+  }
+}

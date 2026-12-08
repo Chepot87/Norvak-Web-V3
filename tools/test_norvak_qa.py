@@ -144,6 +144,35 @@ class Checks(unittest.TestCase):
         self.assertEqual(r["javascript_files"], 3)
         self.assertTrue(any("nested/app.cjs: JavaScript syntax error" in e for e in r["errors"]))
 
+    def test_template_root(self):
+        self.config["template_roots"] = {"templates/header.html": "."}
+        self.write("templates/header.html", "<a href='index.html'>Home</a><img src='img/a.png'>")
+        self.assertEqual(self.result()["errors"], [])
+
+    def test_template_root_still_detects_missing_resource(self):
+        self.config["template_roots"] = {"templates/header.html": "."}
+        self.write("templates/header.html", "<img src='img/absent.png'>")
+        self.rejects("missing resource")
+
+    def test_unconfigured_template_keeps_normal_resolution(self):
+        self.write("templates/header.html", "<img src='img/a.png'>")
+        self.rejects("missing resource")
+
+    def test_dynamic_route(self):
+        self.config["dynamic_routes"] = {"index.html": ["day", "week"]}
+        self.write("index.html", "<a href='#day'>Day</a>")
+        self.assertEqual(self.result()["errors"], [])
+
+    def test_dynamic_route_typo(self):
+        self.config["dynamic_routes"] = {"index.html": ["day"]}
+        self.write("index.html", "<a href='#dya'>Day</a>")
+        self.rejects("missing anchor")
+
+    def test_dynamic_route_only_on_declared_page(self):
+        self.config["dynamic_routes"] = {"index.html": ["day"]}
+        self.write("about.html", "<a href='#day'>Day</a>")
+        self.rejects("missing anchor")
+
     def test_js_valid(self):
         self.write("app.js", "const n = 1;")
         self.assertEqual(self.result(js=True)["errors"], [])

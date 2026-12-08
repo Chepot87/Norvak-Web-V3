@@ -12,3 +12,10 @@ The checker validates local HTML/CSS resource references, anchors, duplicate IDs
 For another static site, adapt tools/norvak-qa.json (host, project prefix, required pages, branding and legacy URLs). Keep historical projects out of this rollout. External and cross-project links are counted but not fetched; audit them separately to avoid transient network failures blocking unrelated PRs. This is a static checker, not a complete HTML/CSS parser or browser test: dynamic references, inline JavaScript, complex CSS escapes, runtime behavior, visual QA, accessibility, external availability and duplicate assets require separate checks. All discovered .js/.mjs/.cjs files outside excluded dependency and hidden directories are checked.
 
 A passing run is necessary for review, not automatic approval. Required branch protection is a separate configuration decision. Chepo approves merges.
+
+## Project-specific QA profiles
+
+- `tools/profiles/respiro-y-renuevo.json`: exact template paths are evaluated relative to the root where the layout generator inserts them; generated pages are still checked normally. The templates are not excluded.
+- `tools/profiles/my-day-by-chepo.json`: the four routes implemented in app.mjs are explicitly listed for index.html. Other missing fragments remain errors. Browser verification is still required; the configuration itself does not prove routing works.
+
+To check a separate checkout, run `python3 tools/norvak_qa.py --root /path/to/site --config tools/profiles/respiro-y-renuevo.json` (or the My Day profile). These profiles are not deployment changes.
