@@ -1,0 +1,27 @@
+name: Norvak QA
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-qa:
+    name: Norvak static QA
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test the QA checker
+        run: python3 -m unittest discover -s tools -p 'test_norvak_qa.py' -v
+      - name: Audit site
+        run: python3 tools/norvak_qa.py
