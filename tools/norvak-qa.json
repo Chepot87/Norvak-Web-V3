@@ -1,0 +1,72 @@
+{
+  "site_host": "chepot87.github.io",
+  "site_prefix": "/Norvak-Web-V3/",
+  "required_pages": [
+    "index.html",
+    "work.html",
+    "services.html",
+    "about.html",
+    "contact.html"
+  ],
+  "forbidden_links": [
+    "https://chepot87.github.io/Norvak-Links/",
+    "https://chepot87.github.io/Norvaklinktree/"
+  ],
+  "branding": {
+    "index.html": {
+      "h1": [
+        [
+          "Simple.",
+          "Simple."
+        ],
+        [
+          "Effective.",
+          "Eficaz."
+        ],
+        [
+          "Beautiful.",
+          "Hermoso."
+        ]
+      ],
+      "footer": [
+        [
+          "Simple. Effective. Beautiful.",
+          "Simple. Eficaz. Hermoso."
+        ]
+      ],
+      "signature": "Cero revolú."
+    },
+    "work.html": {
+      "footer": [
+        [
+          "Simple. Effective. Beautiful.",
+          "Simple. Eficaz. Hermoso."
+        ]
+      ]
+    },
+    "services.html": {
+      "footer": [
+        [
+          "Simple. Effective. Beautiful.",
+          "Simple. Eficaz. Hermoso."
+        ]
+      ]
+    },
+    "about.html": {
+      "footer": [
+        [
+          "Simple. Effective. Beautiful.",
+          "Simple. Eficaz. Hermoso."
+        ]
+      ]
+    },
+    "contact.html": {
+      "footer": [
+        [
+          "Simple. Effective. Beautiful.",
+          "Simple. Eficaz. Hermoso."
+        ]
+      ]
+    }
+  }
+}
