@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chepot87.github.io/Norvak-Web-V3/sitemap.xml

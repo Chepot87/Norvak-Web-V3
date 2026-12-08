@@ -27,8 +27,11 @@ These checks record the source import. Visual refinements and launch review rema
 - [ ] Check keyboard use, focus visibility, contrast, and motion preferences.
 - [x] Verify internal navigation and required asset paths after import.
 - [ ] Recheck external project links and review contact behavior before launch.
-- [ ] Add page metadata, social preview assets, sitemap, and robots instructions.
-- [ ] Configure and verify deployment.
+- [x] Add page metadata and social preview assets.
+- [x] Prepare project sitemap and robots instructions.
+- [x] Establish Norvak QA automated checks and review requirements.
+- [x] Configure and verify the current GitHub Pages deployment.
+- [ ] Verify Closing Batch discovery files after publication.
 - [ ] Update the README with setup details, current screenshots, and the verified live URL.
 
 Track concrete work through repository issues. Check an item only after the work is completed and verified.

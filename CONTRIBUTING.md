@@ -9,7 +9,7 @@ This is a personal portfolio maintained by José Cortés. Keep changes focused o
 3. Keep commits small and describe the resulting change clearly.
 4. Open a pull request for changes that benefit from review. Summarize the change and the checks completed.
 
-For simple solo work, a clear commit on `main` is also acceptable. Do not add process that obscures the actual change.
+Use a separate branch and pull request. Chepo approves merges; branch protection remains a separate configuration decision.
 
 ## Code and content
 
@@ -22,4 +22,11 @@ For simple solo work, a clear commit on `main` is also acceptable. Do not add pr
 
 ## Verification
 
-Use checks appropriate to the change. For a UI change, review the affected page on desktop and mobile, test the relevant interaction with a keyboard, and check for broken navigation or assets. Include screenshots when useful. For documentation-only work, verify links and accuracy; no application test suite is required.
+Use checks appropriate to the change. For a UI change, review the affected page on desktop and mobile, test the relevant interaction with a keyboard, and check for broken navigation or assets. Include screenshots when useful. For every pull request, including documentation-only changes, run Norvak QA from the repository root (Python 3.10+ and Node.js):
+
+```sh
+python3 -m unittest discover -s tools -p 'test_norvak_qa.py' -v
+python3 tools/norvak_qa.py
+```
+
+Verify links and accuracy and record any unperformed checks. See [QA scope](docs/QA.md).
