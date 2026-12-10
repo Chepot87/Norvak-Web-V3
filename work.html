@@ -62,6 +62,51 @@
         filter: drop-shadow(0 8px 18px rgba(79, 34, 63, .15));
       }
       #pinata-paradise .project-kind { z-index: 1; }
+
+      /* Lash Mood: centered cinematic cover lift, scoped to Work. */
+      #lashmood .lashmood-brand-cover {
+        display: block;
+        isolation: isolate;
+        background: #f9e4d7;
+        border-color: #d9a28d70;
+        cursor: pointer;
+      }
+      #lashmood .lashmood-brand-cover > .lashmood-cover-base {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transform: none;
+        filter: none;
+        transition: filter .4s ease;
+      }
+      #lashmood .lashmood-cover-lift {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: url('assets/lashmood-work-cover.webp') center / cover no-repeat;
+        -webkit-mask-image: radial-gradient(ellipse 85% 93% at 50% 49%, #000 55%, transparent 88%);
+        mask-image: radial-gradient(ellipse 85% 93% at 50% 49%, #000 55%, transparent 88%);
+        opacity: 0;
+        transform: scale(1);
+        transition: transform .45s cubic-bezier(.2,.75,.2,1), opacity .3s ease, filter .4s ease;
+      }
+      #lashmood .lashmood-brand-cover:is(:hover,:focus-visible) > .lashmood-cover-base { filter: brightness(.76) saturate(.9); }
+      #lashmood .lashmood-brand-cover:is(:hover,:focus-visible) .lashmood-cover-lift { opacity: 1; transform: scale(1.045); filter: brightness(1.12) saturate(1.08); }
+      #lashmood .project-kind { z-index: 2; }
+      #lashmood .lashmood-brand-cover:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+      @media (max-width: 420px) {
+        #lashmood .lashmood-brand-cover > .lashmood-cover-base { object-fit: contain; }
+        #lashmood .lashmood-cover-lift { background-size: contain; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #lashmood .lashmood-brand-cover > .lashmood-cover-base,
+        #lashmood .lashmood-cover-lift { transition: none; }
+        #lashmood .lashmood-brand-cover:is(:hover,:focus-visible) .lashmood-cover-lift { transform: none; }
+      }
     </style>
     <script src="script.js" defer></script>
   </head>
@@ -599,6 +644,28 @@
                 <a class="text-link secondary" href="https://github.com/Chepot87/Norvak-Property-manager" target="_blank" rel="noopener noreferrer"><span data-en="View code" data-es="Ver código">View code</span><span aria-hidden="true">↗</span></a>
               </div>
               <p class="caption"><span data-en="Functional prototype · Under active development. Data stays in each browser; use test data only." data-es="Prototipo funcional · En desarrollo activo. Los datos se guardan en cada navegador; utiliza solo datos de prueba.">Functional prototype · Under active development. Data stays in each browser; use test data only.</span></p>
+            </div>
+          </article>
+          <article class="project-card" id="lashmood" data-category="business">
+            <a class="project-visual visual-lashmood lashmood-brand-cover" href="https://chepot87.github.io/Lashmood-Beauty-Lab/" target="_blank" rel="noopener noreferrer" aria-label="Lash Mood Beauty Lab">
+              <img class="lashmood-cover-base" src="assets/lashmood-work-cover.webp" alt="Lash Mood Beauty Lab logo on a soft blush floral background" data-alt-en="Lash Mood Beauty Lab logo on a soft blush floral background" data-alt-es="Logo de Lash Mood Beauty Lab sobre un fondo floral rosa suave" width="1200" height="800" loading="lazy" decoding="async" />
+              <span class="lashmood-cover-lift" aria-hidden="true"></span>
+              <span class="project-kind"><span data-en="Beauty studio website" data-es="Web de estudio de belleza">Beauty studio website</span></span>
+            </a>
+            <div class="project-copy">
+              <p class="eyebrow"><span data-en="Beauty &amp; wellness · Service business" data-es="Belleza y bienestar · Negocio de servicios">Beauty &amp; wellness · Service business</span></p>
+              <h3>Lash Mood Beauty Lab</h3>
+              <p><span data-en="An elegant bilingual website for a lash and brow studio, designed to showcase its work, introduce its services, and make booking inquiries simple." data-es="Una web bilingüe y elegante para un estudio de pestañas y cejas, diseñada para mostrar su trabajo, presentar sus servicios y facilitar las consultas para citas.">An elegant bilingual website for a lash and brow studio, designed to showcase its work, introduce its services, and make booking inquiries simple.</span></p>
+              <ul class="feature-list">
+                <li><span data-en="Bilingual experience" data-es="Experiencia bilingüe">Bilingual experience</span></li>
+                <li><span data-en="Services &amp; work gallery" data-es="Servicios y galería de trabajos">Services &amp; work gallery</span></li>
+                <li><span data-en="Mobile-first design &amp; booking inquiries" data-es="Diseño para móviles y consultas para citas">Mobile-first design &amp; booking inquiries</span></li>
+              </ul>
+              <div class="project-actions">
+                <a class="text-link" href="https://chepot87.github.io/Lashmood-Beauty-Lab/" target="_blank" rel="noopener noreferrer"><span data-en="Explore project" data-es="Explorar proyecto">Explore project</span><span aria-hidden="true">↗</span></a>
+                <a class="text-link secondary" href="https://github.com/Chepot87/Lashmood-Beauty-Lab" target="_blank" rel="noopener noreferrer"><span data-en="View code" data-es="Ver código">View code</span><span aria-hidden="true">↗</span></a>
+              </div>
+              <p class="caption"><span data-en="Website concept · Pending final business approval." data-es="Concepto web · Pendiente de aprobación final del negocio.">Website concept · Pending final business approval.</span></p>
             </div>
           </article>
         </div>
