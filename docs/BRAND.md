@@ -13,13 +13,13 @@
 
 | Role | Color | Usage |
 | --- | --- | --- |
-| Foundation | Charcoal `#101112` | Main dark surfaces |
-| Surface | Dark charcoal `#191B1D` | Cards and secondary surfaces |
-| Muted text | Gray `#B6B7B5` | Supporting text |
-| Border | Dark gray `#343638` | Borders and dividers |
-| Text | Off-white `#F5F5F0` | Primary text |
-| Primary accent | Neon green `#2FFF6B` | Primary actions and selected states |
-| Secondary accent | Neon pink `#FF2F92` | Small highlights and brand details |
+| Foundation | Dark Charcoal `#101112` | Main dark surfaces |
+| Surface | Dark Surface `#191B1D` | Cards and secondary surfaces |
+| Muted text | Muted Gray `#B6B7B5` | Supporting text |
+| Border | Graphite `#343638` | Borders and dividers |
+| Text | Soft White `#F5F5F0` | Primary text |
+| Primary accent | Neon Green `#2FFF6B` | Primary actions and selected states |
+| Secondary accent | Neon Pink `#FF2F92` | Small highlights and brand details |
 
 Use charcoal and white for most of the page. Neon accents should support hierarchy, readability, and personality. Avoid competing accent colors on every element. Choose text colors according to the background and verify contrast during implementation.
 
