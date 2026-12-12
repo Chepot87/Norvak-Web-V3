@@ -7,13 +7,16 @@
 **Tagline (EN):** Simple. Effective. Beautiful.  
 **Tagline (ES):** Simple. Eficaz. Hermoso.
 
-**Cultural signature (optional):** Cero revolú. Use as a subtle, separate detail on Norvak Web V3 and Norvak Links V2; do not require it across other projects.
+**Cultural signature (optional):** Cero revolú. Use only as a subtle, separate detail on Norvak Web V3 and Norvak Links V2. Never use it on client brands or Norvak Apparel.
 
 ## Palette
 
 | Role | Color | Usage |
 | --- | --- | --- |
 | Foundation | Charcoal `#101112` | Main dark surfaces |
+| Surface | Dark charcoal `#191B1D` | Cards and secondary surfaces |
+| Muted text | Gray `#B6B7B5` | Supporting text |
+| Border | Dark gray `#343638` | Borders and dividers |
 | Text | Off-white `#F5F5F0` | Primary text |
 | Primary accent | Neon green `#2FFF6B` | Primary actions and selected states |
 | Secondary accent | Neon pink `#FF2F92` | Small highlights and brand details |
@@ -30,7 +33,7 @@ The imported baseline uses `assets/norvak-n-clean.webp` for small header/footer 
 
 ## Typography and imagery
 
-Use a clear sans-serif family with a consistent heading hierarchy and comfortable body copy. A geometric family such as the Manrope used in the reference version is a starting point, subject to review in the new layout. Include font licenses when self-hosting.
+Use Manrope as the standard typeface for Norvak Web V3 and Norvak Links V2, with a consistent heading hierarchy and comfortable body copy. Client brands and Norvak Apparel retain their own typography. Include font licenses when self-hosting.
 
 Use real project imagery or verified screenshots. Label previews and illustrative project imagery accurately. Keep backgrounds minimal, with enough space for the work and copy to stand out.
 
