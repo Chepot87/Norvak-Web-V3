@@ -2471,3 +2471,56 @@ body[data-page="contact.html"] {
   .services-card-icon { width: 26px; height: 26px; }
   .services-card p { font-size: 14px; }
 }
+
+/* Norvak appearance: the default palette is intentionally unchanged. */
+:root[data-theme="navy"] {
+  --bg: #0e1726; --surface: #172437; --ink: #edf2f8;
+  --muted: #a6b5c9; --line: #324259; --green: #8eafff; --pink: #b4c9ff;
+  --appearance-button-ink: #0e1726; --appearance-hover: #b4c9ff;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f3f5f8; --surface: #ffffff; --ink: #152238;
+  --muted: #55657a; --line: #c7d1df; --green: #305da6; --pink: #6544a2;
+  --appearance-button-ink: #ffffff; --appearance-hover: #244a87;
+  color-scheme: light;
+}
+.appearance-picker {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-width: 0; padding: 3px 5px; border: 1px solid var(--line);
+  border-radius: 7px; background: var(--surface); color: var(--ink);
+}
+.appearance-picker svg { flex: none; width: 16px; height: 16px; }
+.appearance-picker select {
+  appearance: auto; width: auto; min-width: 0; max-width: 87px;
+  min-height: 35px; padding: 0 2px; border: 0; border-radius: 4px;
+  background: var(--surface); color: var(--ink); font: 700 11px/1 Manrope, Arial, sans-serif;
+  cursor: pointer;
+}
+.appearance-picker select:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+@media (max-width: 400px) {
+  .appearance-picker { gap: 2px; padding-inline: 3px; }
+  .appearance-picker svg { display: none; }
+}
+
+:root:is([data-theme="navy"], [data-theme="light"]) .site-header { background: var(--bg); }
+:root:is([data-theme="navy"], [data-theme="light"]) .button-green,
+:root:is([data-theme="navy"], [data-theme="light"]) .filters button[aria-pressed="true"] { color: var(--appearance-button-ink); }
+:root:is([data-theme="navy"], [data-theme="light"]) .button-green:hover { background: var(--appearance-hover); }
+:root:is([data-theme="navy"], [data-theme="light"]) .skill-strip,
+:root:is([data-theme="navy"], [data-theme="light"]) .site-footer { background: var(--surface); }
+:root:is([data-theme="navy"], [data-theme="light"]) .feature-list li { background: var(--surface); border-color: var(--line); color: var(--muted); }
+:root:is([data-theme="navy"], [data-theme="light"]) .caption { color: var(--muted) !important; }
+:root:is([data-theme="navy"], [data-theme="light"]) input,
+:root:is([data-theme="navy"], [data-theme="light"]) select,
+:root:is([data-theme="navy"], [data-theme="light"]) textarea { background: var(--surface); color: var(--ink); border-color: var(--line); }
+:root:is([data-theme="navy"], [data-theme="light"]) .appearance-picker select { border: 0; }
+:root:is([data-theme="navy"], [data-theme="light"]) .founder-graphic { background: radial-gradient(ellipse at 50% 35%, var(--line), transparent 65%), var(--surface); }
+@media (min-width: 901px) and (max-width: 1150px) {
+  #main-nav { gap: 12px; }
+  .nav-actions { gap: 8px; }
+  .appearance-picker svg { display: none; }
+}
+@media (max-width: 900px) {
+  .nav-actions { flex-wrap: wrap; gap: 8px; }
+}
