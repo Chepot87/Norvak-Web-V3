@@ -2471,3 +2471,122 @@ body[data-page="contact.html"] {
   .services-card-icon { width: 26px; height: 26px; }
   .services-card p { font-size: 14px; }
 }
+
+
+
+/* Home hero: a compact, overlapping fan of matching project cards. */
+.hero-visual.hero-showcase {
+  --hero-float: 4px;
+}
+.hero-showcase .hero-preview {
+  position: absolute;
+  display: block;
+  width: 43%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #222426;
+  border: 1px solid #515456;
+  box-shadow: 0 14px 32px #0009;
+  transform: rotate(var(--tilt));
+  transition: transform .28s ease, box-shadow .28s ease;
+  animation: hero-showcase-float 6s ease-in-out infinite;
+}
+.hero-showcase .hero-preview .window-bar {
+  padding: 8px 8px;
+  gap: 4px;
+  font-size: clamp(6px, .65vw, 9px);
+  background: #292127;
+  color: #faefe6;
+  white-space: nowrap;
+}
+.hero-showcase .hero-preview > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.5;
+  object-fit: cover;
+}
+.hero-showcase .hero-preview-barista {
+  --tilt: -12deg;
+  top: 19%;
+  left: 5%;
+  z-index: 1;
+  animation-delay: -2s;
+}
+.hero-showcase .hero-preview-inventory {
+  --tilt: 12deg;
+  top: 19%;
+  right: 5%;
+  z-index: 1;
+  animation-delay: -4s;
+}
+.hero-showcase .hero-preview-respiro {
+  --tilt: -8deg;
+  top: 46%;
+  left: 7%;
+  z-index: 2;
+  animation-delay: -3s;
+}
+.hero-showcase .hero-preview-respiro > img {
+  object-fit: contain;
+  background: #263c31;
+}
+.hero-showcase .hero-preview-app {
+  --tilt: 8deg;
+  top: 46%;
+  right: 7%;
+  z-index: 2;
+  animation-delay: -5s;
+}
+.hero-showcase .hero-preview-red {
+  --tilt: 0deg;
+  top: 32%;
+  left: 26%;
+  width: 48%;
+  z-index: 3;
+  animation-delay: -1s;
+}
+.hero-showcase .hero-brand-mark { z-index: 5; }
+.hero-showcase > a:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 4px;
+  z-index: 7;
+  animation-play-state: paused;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-showcase > a:is(:hover,:focus-visible) {
+    z-index: 7;
+    animation-play-state: paused;
+    transform: rotate(0deg) scale(1.07);
+    box-shadow: 0 22px 55px #000b;
+  }
+}
+@keyframes hero-showcase-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 calc(-1 * var(--hero-float)); }
+}
+@media (min-width: 681px) and (max-width: 900px) {
+  .hero-showcase .hero-preview { width: 46%; }
+  .hero-showcase .hero-preview-barista { top: 20%; left: 4%; }
+  .hero-showcase .hero-preview-inventory { top: 20%; right: 4%; }
+  .hero-showcase .hero-preview-respiro { top: 46%; left: 7%; }
+  .hero-showcase .hero-preview-app { display: none; }
+  .hero-showcase .hero-preview-red { top: 37%; left: 36%; width: 52%; }
+}
+@media (max-width: 680px) {
+  .hero-showcase { --hero-float: 3px; }
+  .hero-showcase .hero-preview-barista,
+  .hero-showcase .hero-preview-app { display: none; }
+  .hero-showcase .hero-preview-respiro { width: 55%; top: 34%; left: 4%; }
+  .hero-showcase .hero-preview-inventory { width: 55%; top: 20%; right: 4%; }
+  .hero-showcase .hero-preview-red { width: 63%; top: 45%; left: 22%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-showcase > a,
+  .hero-showcase > a:is(:hover,:focus-visible) {
+    animation: none;
+    transition: none;
+    translate: none;
+    transform: rotate(var(--tilt));
+  }
+}
