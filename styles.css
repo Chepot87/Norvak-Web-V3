@@ -2503,6 +2503,12 @@ body[data-page="contact.html"] {
   .appearance-picker svg { display: none; }
 }
 
+/* Keep project labels legible over every cover in light mode. */
+:root[data-theme="light"] .project-kind {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
 :root:is([data-theme="navy"], [data-theme="light"]) .site-header { background: var(--bg); }
 :root:is([data-theme="navy"], [data-theme="light"]) .button-green,
 :root:is([data-theme="navy"], [data-theme="light"]) .filters button[aria-pressed="true"] { color: var(--appearance-button-ink); }
