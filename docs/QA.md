@@ -11,6 +11,8 @@ The checker validates local HTML/CSS resource references, anchors, duplicate IDs
 
 For another static site, adapt tools/norvak-qa.json (host, project prefix, required pages, branding and legacy URLs). Keep historical projects out of this rollout. External and cross-project links are counted but not fetched; audit them separately to avoid transient network failures blocking unrelated PRs. This is a static checker, not a complete HTML/CSS parser or browser test: dynamic references, inline JavaScript, complex CSS escapes, runtime behavior, visual QA, accessibility, external availability and duplicate assets require separate checks. All discovered .js/.mjs/.cjs files outside excluded dependency and hidden directories are checked.
 
+For the Norvak production site, the optional `seo` profile also verifies each canonical URL, Open Graph URL, shared social image, Twitter card type, sitemap membership and robots sitemap location against norvakweb.com. External crawler behavior and live previews still require separate verification.
+
 A passing run is necessary for review, not automatic approval. Required branch protection is a separate configuration decision. Chepo approves merges.
 
 ## Project-specific QA profiles

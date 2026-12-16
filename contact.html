@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" href="assets/norvak-n-clean.png" />
     <link
       rel="canonical"
-      href="https://chepot87.github.io/Norvak-Web-V3/contact.html"
+      href="https://norvakweb.com/contact.html"
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Norvak Web" />
@@ -23,17 +23,19 @@
     />
     <meta
       property="og:url"
-      content="https://chepot87.github.io/Norvak-Web-V3/contact.html"
+      content="https://norvakweb.com/contact.html"
     />
-    <meta
-      property="og:image"
-      content="https://chepot87.github.io/Norvak-Web-V3/assets/norvak-n-textured.webp"
-    />
-    <meta name="twitter:card" content="summary" />
-    <meta
-      name="twitter:image"
-      content="https://chepot87.github.io/Norvak-Web-V3/assets/norvak-n-textured.webp"
-    />
+    <meta property="og:image" content="https://norvakweb.com/assets/norvak-social-share.jpg" />
+    <meta property="og:image:secure_url" content="https://norvakweb.com/assets/norvak-social-share.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Norvak Web. Simple. Effective. Beautiful." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Contact | Norvak Web" />
+    <meta name="twitter:description" content="Discuss your website with Norvak Web. Contact José by email or WhatsApp, or prepare a project brief." />
+    <meta name="twitter:image" content="https://norvakweb.com/assets/norvak-social-share.jpg" />
+    <meta name="twitter:image:alt" content="Norvak Web. Simple. Effective. Beautiful." />
     <link
       rel="preload"
       href="assets/fonts/manrope-variable.ttf"
@@ -41,8 +43,8 @@
       type="font/ttf"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=20261214-appearance" />
-    <script src="script.js?v=20261214-appearance" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261216-tech-qa" />
+    <script src="script.js?v=20261216-tech-qa" defer></script>
   </head>
   <body
     data-page="contact.html"
@@ -199,7 +201,11 @@
               review and send the message there.</span
             >
           </p>
-          <form id="brief-form">
+          <p id="brief-fallback" class="caption">
+            <span data-en="The project brief requires JavaScript. You can still contact José directly by email or WhatsApp." data-es="El formulario requiere JavaScript. También puedes contactar a José directamente por email o WhatsApp.">The project brief requires JavaScript. You can still contact José directly by email or WhatsApp.</span>
+          </p>
+          <form id="brief-form" hidden>
+            <fieldset id="brief-fields" disabled>
             <div class="form-two">
               <label for="name"
                 ><span data-en="Your name *" data-es="Tu nombre *"
@@ -297,6 +303,7 @@
                 only to prepare your message.</span
               >
             </p>
+            </fieldset>
           </form>
           <section
             id="brief-result"

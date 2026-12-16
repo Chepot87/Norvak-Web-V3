@@ -10,7 +10,9 @@ This repository contains the editable source for the third version of my portfol
 
 ## Project status
 
-**Live on GitHub Pages: https://chepot87.github.io/Norvak-Web-V3/**
+**Production: https://norvakweb.com/ (Cloudflare Pages)**
+
+GitHub Pages remains a secondary deployment: https://chepot87.github.io/Norvak-Web-V3/.
 
 The existing five-page Norvak website has been imported as the starting point for V3, including its styles, bilingual interactions, project images, transparent logo assets, and self-hosted font. Further design changes can now be made directly in this repository.
 
@@ -62,7 +64,7 @@ cd Norvak-Web-V3
 code .
 ```
 
-In VS Code, install the recommended **Live Server** extension, right-click `index.html`, and choose **Open with Live Server**. You can also open `index.html` directly in a browser; a local server is recommended for consistent behavior. The site is deployed on GitHub Pages from this repository. After pushing, wait for the Pages deployment to finish and verify the affected live pages.
+In VS Code, install the recommended **Live Server** extension, right-click `index.html`, and choose **Open with Live Server**. You can also open `index.html` directly in a browser; a local server is recommended for consistent behavior. Cloudflare Pages deploys production automatically from `main`; other branches can generate previews. Verify the preview and QA checks before merging, then verify the affected production pages.
 
 ## Editing guide
 
@@ -84,7 +86,7 @@ python3 tools/norvak_qa.py
 
 Review affected interactions, desktop/mobile layouts, keyboard navigation and both languages. External availability and message delivery require separate checks. See [QA scope](docs/QA.md).
 
-Page canonical URLs and social metadata use the V3 GitHub Pages address. Keep them aligned if the production domain changes.
+Page canonical URLs, social metadata, sitemap and robots.txt use https://norvakweb.com/. The QA checker verifies these against the production-domain configuration.
 
 ## Selected projects
 
@@ -115,4 +117,4 @@ No open-source license has been selected for this project. Brand artwork and pro
 
 ## Discovery
 
-The project sitemap lists the five canonical pages. The project-path `robots.txt` points to it; crawlers read robots rules at the hostname root, not a project subdirectory. Hostname-wide policy is outside this repository.
+The project sitemap lists the five canonical pages on norvakweb.com. The root `robots.txt` points to the production sitemap. The GitHub Pages copy uses the same canonical URLs.

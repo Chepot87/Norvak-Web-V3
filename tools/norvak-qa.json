@@ -1,6 +1,6 @@
 {
-  "site_host": "chepot87.github.io",
-  "site_prefix": "/Norvak-Web-V3/",
+  "site_host": "norvakweb.com",
+  "site_prefix": "/",
   "required_pages": [
     "index.html",
     "work.html",
@@ -68,5 +68,15 @@
         ]
       ]
     }
+  },
+  "seo": {
+    "canonical_pages": {
+      "index.html": "https://norvakweb.com/",
+      "work.html": "https://norvakweb.com/work.html",
+      "services.html": "https://norvakweb.com/services.html",
+      "about.html": "https://norvakweb.com/about.html",
+      "contact.html": "https://norvakweb.com/contact.html"
+    },
+    "social_image": "https://norvakweb.com/assets/norvak-social-share.jpg"
   }
 }

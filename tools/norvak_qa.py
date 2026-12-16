@@ -8,6 +8,7 @@ import subprocess
 import sys
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree
 
 SKIP_DIRS = {".git", "node_modules", ".venv", "__pycache__", ".github"}
 META_IMAGES = {"og:image", "og:image:url", "og:image:secure_url",
@@ -50,6 +51,7 @@ class Page(HTMLParser):
         self.path, self.errors = path, errors
         self.ids, self.anchors, self.refs = set(), set(), []
         self.context = []
+        self.canonicals, self.metadata = [], {}
         self.brand = {"h1": [], "footer": []}
         self.text = {"h1": "", "footer": ""}
         self.capture = []
@@ -73,6 +75,12 @@ class Page(HTMLParser):
         for key in ("srcset", "imagesrcset"):
             if a.get(key):
                 self.refs.extend((line, url) for url in srcset_urls(a[key]))
+        if tag == "link" and "canonical" in (a.get("rel") or "").lower().split():
+            self.canonicals.append(a.get("href"))
+        if tag == "meta":
+            key = (a.get("property") or a.get("name") or "").lower()
+            if key:
+                self.metadata.setdefault(key, []).append(a.get("content"))
         if tag == "meta" and (a.get("property") or a.get("name") or "").lower() in META_IMAGES:
             if a.get("content"):
                 self.refs.append((line, a["content"]))
@@ -223,6 +231,41 @@ def audit(root, config, check_js=True):
             pairs = [[r[0], r[1]] for r in actual]
             if pairs != expected or any(r[2].strip() != r[0] for r in actual):
                 errors.append(f"{name}: incorrect bilingual slogan or English fallback in {scope}")
+    seo = config.get("seo")
+    if seo:
+        expected_pages = seo["canonical_pages"]
+        for name, expected_url in expected_pages.items():
+            page = documents.get((root / name).resolve())
+            if page is None:
+                errors.append(f"{name}: SEO page missing")
+                continue
+            if page.canonicals != [expected_url]:
+                errors.append(f"{name}: incorrect canonical URL")
+            for key, expected in {
+                "og:url": expected_url,
+                "og:image": seo["social_image"],
+                "twitter:image": seo["social_image"],
+                "twitter:card": "summary_large_image",
+            }.items():
+                if page.metadata.get(key) != [expected]:
+                    errors.append(f"{name}: incorrect {key}")
+        try:
+            ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+            sitemap = ElementTree.parse(root / "sitemap.xml")
+            actual = [node.text for node in sitemap.findall("s:url/s:loc", ns)]
+            if sorted(actual, key=str) != sorted(expected_pages.values()):
+                errors.append("sitemap.xml: incorrect canonical page URLs")
+        except (OSError, ElementTree.ParseError):
+            errors.append("sitemap.xml: missing or invalid")
+        try:
+            expected_sitemap = f"https://{host}{prefix}sitemap.xml"
+            lines = (root / "robots.txt").read_text(encoding="utf-8").splitlines()
+            actual = [line.split(":", 1)[1].strip() for line in lines
+                      if line.lower().startswith("sitemap:")]
+            if actual != [expected_sitemap]:
+                errors.append("robots.txt: incorrect sitemap URL")
+        except OSError:
+            errors.append("robots.txt: missing")
     js_files = [p for p in files if p.suffix.lower() in JS_SUFFIXES]
     if check_js:
         for path in js_files:

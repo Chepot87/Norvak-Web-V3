@@ -173,6 +173,45 @@ class Checks(unittest.TestCase):
         self.write("about.html", "<a href='#day'>Day</a>")
         self.rejects("missing anchor")
 
+    def seo_fixture(self):
+        url = "https://chepot87.github.io/Demo/"
+        image = url + "img/a.png"
+        self.config["seo"] = {"canonical_pages": {"index.html": url},
+                              "social_image": image}
+        self.write("index.html", f"<link rel='canonical' href='{url}'>"
+                   f"<meta property='og:url' content='{url}'>"
+                   f"<meta property='og:image' content='{image}'>"
+                   f"<meta name='twitter:image' content='{image}'>"
+                   "<meta name='twitter:card' content='summary_large_image'>")
+        self.write("sitemap.xml", "<urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'>"
+                   f"<url><loc>{url}</loc></url></urlset>")
+        self.write("robots.txt", f"Sitemap: {url}sitemap.xml")
+
+    def test_seo_valid(self):
+        self.seo_fixture()
+        self.assertEqual(self.result()["errors"], [])
+
+    def test_seo_wrong_canonical(self):
+        self.seo_fixture()
+        self.write("index.html", "<link rel='canonical' href='https://example.com/'>")
+        self.rejects("incorrect canonical URL")
+
+    def test_seo_wrong_sitemap(self):
+        self.seo_fixture()
+        self.write("sitemap.xml", "<urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'/>")
+        self.rejects("incorrect canonical page URLs")
+
+    def test_seo_wrong_robots(self):
+        self.seo_fixture()
+        self.write("robots.txt", "Sitemap: https://example.com/sitemap.xml")
+        self.rejects("incorrect sitemap URL")
+
+    def test_seo_wrong_social_image(self):
+        self.seo_fixture()
+        page = self.root / "index.html"
+        page.write_text(page.read_text().replace("og:image", "og:image:old"))
+        self.rejects("incorrect og:image")
+
     def test_js_valid(self):
         self.write("app.js", "const n = 1;")
         self.assertEqual(self.result(js=True)["errors"], [])
