@@ -75,7 +75,7 @@ const serviceNames = {
 };
 if (form) {
   const query = new URLSearchParams(window.location.search).get("service");
-  if (serviceNames[query]) form.elements.service.value = query;
+  if (Object.hasOwn(serviceNames, query)) form.elements.service.value = query;
 }
 function composeBrief(data) {
   const labels =
@@ -124,7 +124,15 @@ form?.addEventListener("submit", (event) => {
   prepared = Object.fromEntries(
     Object.entries(data).map(([key, value]) => [key, String(value).trim()]),
   );
-  if (!prepared.name || prepared.message.length < 10) {
+  if (!prepared.name) {
+    form.elements.name.setCustomValidity(
+      choose("Please enter your name.", "Escribe tu nombre."),
+    );
+    form.reportValidity();
+    prepared = null;
+    return;
+  }
+  if (prepared.message.length < 10) {
     document
       .getElementById("message")
       .setCustomValidity(
@@ -134,6 +142,7 @@ form?.addEventListener("submit", (event) => {
         ),
       );
     form.reportValidity();
+    prepared = null;
     return;
   }
   refreshBrief();
@@ -141,6 +150,7 @@ form?.addEventListener("submit", (event) => {
   document.getElementById("brief-heading").focus();
 });
 form?.addEventListener("input", () => {
+  form.elements.name.setCustomValidity("");
   document.getElementById("message").setCustomValidity("");
   if (result) result.hidden = true;
   prepared = null;
@@ -195,6 +205,14 @@ document
     button.addEventListener("click", () => setLanguage(button.dataset.lang)),
   );
 setLanguage(language);
+
+/* Only expose the composer after its submit handler is installed. Direct contact
+   remains available if JavaScript is disabled or fails to initialize. */
+if (form && result) {
+  document.getElementById("brief-fields").disabled = false;
+  form.hidden = false;
+  document.getElementById("brief-fallback").hidden = true;
+}
 
 /* Appearance is independent of language; storage is scoped to this origin. */
 (() => {
