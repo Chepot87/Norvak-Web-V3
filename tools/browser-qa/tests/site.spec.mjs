@@ -58,7 +58,8 @@ for (const width of widths) {
           }
           if (path === 'contact.html') {
             await expect(page.locator('#brief-form')).toBeVisible();
-            await expect(page.locator('#brief-fields')).toBeEnabled();
+            await expect(page.locator('#brief-fields')).toHaveJSProperty('disabled', false);
+            await expect(page.locator('#brief-form [name="name"]')).toBeEnabled();
           }
         });
       }
@@ -148,14 +149,30 @@ test('contact rejects whitespace-only names', async ({ page }) => {
 
 test('no JavaScript: navigation and direct contact remain available', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const origin = new URL(baseURL).origin;
   try {
+    await context.route('**/*', route => {
+      const url = new URL(route.request().url());
+      return url.origin === origin || !['http:', 'https:'].includes(url.protocol)
+        ? route.continue() : route.abort();
+    });
     const page = await context.newPage();
-    await page.goto('/contact.html');
-    await expect(page.locator('#brief-form')).toBeHidden();
-    await expect(page.locator('#brief-fields')).toBeDisabled();
-    await expect(page.locator('#brief-fallback')).toBeVisible();
-    await expect(page.locator('.contact-channel[href^="mailto:"]')).toBeVisible();
-    await expect(page.locator('#main-nav a[href="index.html"]')).toBeVisible();
+    for (const width of [375, 1366]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/contact.html');
+      await expect(page.locator('#brief-form')).toBeHidden();
+      // A fieldset is a grouping element, not an individual interactive control.
+      // Verify its native disabled property and effective disabled state of every control.
+      await expect(page.locator('#brief-fields')).toHaveJSProperty('disabled', true);
+      const controls = page.locator('#brief-fields input, #brief-fields select, #brief-fields textarea, #brief-fields button');
+      expect(await controls.count()).toBeGreaterThan(0);
+      for (const control of await controls.all()) await expect(control).toBeDisabled();
+      expect(await page.locator('#brief-form').evaluate(form => [...new FormData(form)].length)).toBe(0);
+      await expect(page.locator('#brief-fallback')).toBeVisible();
+      await expect(page.locator('.contact-channel[href^="mailto:"]')).toBeVisible();
+      await expect(page.locator('.contact-channel[href^="https://wa.me/"]')).toBeVisible();
+      await expect(page.locator('#main-nav a[href="index.html"]')).toBeVisible();
+    }
   } finally { await context.close(); }
 });
 
@@ -176,3 +193,48 @@ test('all seven branded cover effects activate and honor reduced motion', async 
     await expect(cover.locator('.cover-lift')).toHaveCSS('transition-duration', '0s');
   }
 });
+
+
+// Regression: the original light-mode badge and form-label readability defects.
+function contrast(foreground, background) {
+  const luminance = color => {
+    const rgb = color.match(/[\d.]+/g).slice(0, 3).map(Number).map(v => {
+      const s = v / 255;
+      return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+  };
+  const a = luminance(foreground), b = luminance(background);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+for (const width of [375, 1366]) {
+  test(`light-mode contrast regression at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({width, height: 900});
+    await page.addInitScript(() => localStorage.setItem('norvak-appearance', 'light'));
+    for (const path of ['index.html', 'work.html']) {
+      await page.goto('/' + path);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+      const badges = page.locator('.project-kind:visible');
+      expect(await badges.count()).toBeGreaterThan(0);
+      for (const badge of await badges.all()) {
+        const colors = await badge.evaluate(el => {
+          const css = getComputedStyle(el);
+          return { text: css.color, bg: css.backgroundColor };
+        });
+        expect(colors.bg).toBe('rgb(255, 255, 255)');
+        expect(contrast(colors.text, colors.bg), path + ' project badge').toBeGreaterThanOrEqual(4.5);
+      }
+    }
+    await page.goto('/contact.html');
+    const labels = page.locator('#brief-fields label');
+    expect(await labels.count()).toBeGreaterThan(0);
+    for (const label of await labels.all()) {
+      const colors = await label.evaluate(el => ({
+        text: getComputedStyle(el).color,
+        bg: getComputedStyle(el.closest('.brief-card')).backgroundColor,
+      }));
+      expect(colors.bg).toBe('rgb(255, 255, 255)');
+      expect(contrast(colors.text, colors.bg), 'Contact label').toBeGreaterThanOrEqual(4.5);
+    }
+  });
+}
