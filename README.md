@@ -4,7 +4,7 @@
 
 Modern, functional websites that load fast and feel good.
 
-Norvak Web is my independent web development brand, based in Winter Haven, Florida. I build websites for small businesses with a focus on clear information, visual identity, responsive layouts, and straightforward ways to get in touch.
+Norvak Web is my independent web development brand, based in Winter Haven, Florida. I build websites, custom web applications and digital tools with a focus on visual identity, responsive layouts, usability and quality assurance. The portfolio also demonstrates fictional storefronts and interactive 3D concepts, explicitly labeled as demos.
 
 This repository contains the editable source for the third version of my portfolio and services website.
 
