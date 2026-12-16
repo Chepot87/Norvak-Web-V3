@@ -1072,24 +1072,27 @@ p {
   height: auto;
   transform: rotate(-7deg);
 }
+/* Keep the decorative code tag in flow so it cannot obscure the caption.
+   Both colors follow the current appearance, including the light palette. */
 .founder-code {
   font-family: monospace;
   color: var(--pink);
-  position: absolute;
-  right: 22px;
-  bottom: 74px;
-  font-size: 20px;
-  transform: rotate(7deg);
-  background: var(--bg);
-  border: 1px solid var(--line);
-  padding: 10px 20px;
+  background: var(--surface);
+  border: 1px solid var(--pink);
+  font-size: clamp(15px, 2vw, 20px);
+  align-self: flex-end;
+  margin: 4px 8px 0 0;
+  transform: rotate(4deg);
+  padding: 8px 14px;
   border-radius: 6px;
 }
 .founder-graphic > p {
   font-family: monospace;
   font-size: 10px;
   letter-spacing: 0.15em;
-  margin-top: 35px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 22px;
 }
 .founder-story h2 {
   font-size: 45px;

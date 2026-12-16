@@ -238,3 +238,33 @@ for (const width of [375, 1366]) {
     }
   });
 }
+
+
+// Founder artwork tag: contrast and caption clearance across all appearances.
+for (const theme of themes) {
+  for (const width of [320, 375, 1366]) {
+    test(`founder artwork contrast and clearance ${width}px ${theme}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.addInitScript(theme => localStorage.setItem('norvak-appearance', theme), theme);
+      await page.goto('/about.html');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      const tag = page.locator('.founder-code');
+      await expect(tag).toBeVisible();
+      const colors = await tag.evaluate(el => {
+        const css = getComputedStyle(el);
+        return { text: css.color, bg: css.backgroundColor };
+      });
+      expect(contrast(colors.text, colors.bg)).toBeGreaterThanOrEqual(4.5);
+      const bounds = await page.locator('.founder-graphic').evaluate(el => {
+        const tag = el.querySelector('.founder-code').getBoundingClientRect();
+        const caption = el.querySelector('p').getBoundingClientRect();
+        const panel = el.getBoundingClientRect();
+        return { tagBottom: tag.bottom, captionTop: caption.top,
+          tagLeft: tag.left, tagRight: tag.right, panelLeft: panel.left, panelRight: panel.right };
+      });
+      expect(bounds.tagBottom).toBeLessThanOrEqual(bounds.captionTop);
+      expect(bounds.tagLeft).toBeGreaterThanOrEqual(bounds.panelLeft);
+      expect(bounds.tagRight).toBeLessThanOrEqual(bounds.panelRight);
+    });
+  }
+}
