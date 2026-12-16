@@ -2530,3 +2530,53 @@ body[data-page="contact.html"] {
 @media (max-width: 900px) {
   .nav-actions { flex-wrap: wrap; gap: 8px; }
 }
+
+/* About: founder illustration, matching the approved portrait preview. */
+.founder-portrait {
+  margin: 0;
+  min-width: 0;
+}
+.founder-portrait .portrait-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color .35s, box-shadow .35s;
+}
+.founder-portrait .portrait-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  transition: transform .45s ease;
+}
+.founder-portrait .portrait-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 2px 0;
+  font: 10px/1.5 monospace;
+  letter-spacing: .15em;
+  color: var(--muted);
+}
+.founder-portrait .portrait-caption span:last-child {
+  color: var(--pink);
+  letter-spacing: 0;
+  font-size: 12px;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .founder-portrait .portrait-frame:hover {
+    border-color: var(--green);
+    box-shadow: 0 0 24px color-mix(in srgb, var(--green) 15%, transparent);
+  }
+  .founder-portrait .portrait-frame:hover img {
+    transform: scale(1.025);
+  }
+}
+@media (max-width: 680px) {
+  .founder-portrait .portrait-caption { font-size: 9px; }
+}
