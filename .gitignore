@@ -29,3 +29,8 @@ coverage/
 .vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json
+
+# Browser QA generated reports
+playwright-report/
+test-results/
+playwright/.cache/

@@ -25,3 +25,33 @@ jobs:
         run: python3 -m unittest discover -s tools -p 'test_norvak_qa.py' -v
       - name: Audit site
         run: python3 tools/norvak_qa.py
+
+  browser-qa:
+    name: Norvak browser QA (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: tools/browser-qa
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned test dependency
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run browser QA
+        run: npm test
+      - name: Upload browser reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: norvak-browser-qa
+          path: |
+            tools/browser-qa/playwright-report/
+            tools/browser-qa/test-results/
+          if-no-files-found: ignore

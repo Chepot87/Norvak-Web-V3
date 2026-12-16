@@ -21,3 +21,16 @@ A passing run is necessary for review, not automatic approval. Required branch p
 - `tools/profiles/my-day-by-chepo.json`: the four routes implemented in app.mjs are explicitly listed for index.html. Other missing fragments remain errors. Browser verification is still required; the configuration itself does not prove routing works.
 
 To check a separate checkout, run `python3 tools/norvak_qa.py --root /path/to/site --config tools/profiles/respiro-y-renuevo.json` (or the My Day profile). These profiles are not deployment changes.
+
+## Browser QA (Playwright)
+
+The separate Chromium job exercises the exact checked-out commit using a loopback-only static server. It does not deploy or contact customers. Run locally in VS Code or a terminal:
+
+    cd tools/browser-qa
+    npm install
+    npx playwright install chromium
+    npm test
+
+The dev-only dependency is pinned. The public site still has no runtime dependencies or build step. The suite covers 5 pages × 8 viewport widths × 2 languages × 3 themes (240 configurations), plus 7 functional scenarios for navigation, language/theme persistence, portfolio filters, contact composition and validation, no-JavaScript fallback and branded cover motion. The matrix checks document overflow, heading bounds, page errors and selected page invariants. Failure screenshots and traces are collected in the GitHub Actions artifact; the HTML report can also be opened with npm run test:report.
+
+External HTTP requests are blocked in the ordinary tests; no real inquiry is sent. This is not a pixel-diff baseline, full accessibility audit, live-link check, performance benchmark, or physical-device/Safari verification. Set NORVAK_QA_URL to an approved preview origin to run the same suite against a deployment. A failed test is a finding, not permission to relax the assertion or merge.
