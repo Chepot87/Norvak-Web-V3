@@ -43,73 +43,8 @@
       type="font/ttf"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=20261216-tech-qa" />
-    <style>
-      /* Piñata Paradise: original brand assets, scoped to this portfolio card. */
-      #pinata-paradise .visual-pinata-paradise {
-        display: grid;
-        place-items: center;
-        isolation: isolate;
-        background:
-          linear-gradient(135deg, rgba(255,249,251,.18), rgba(255,249,251,.12)),
-          url("https://chepot87.github.io/pinata-paradise/img/background.png") center / cover no-repeat,
-          #fff4fb;
-        border-color: #f47eae45;
-      }
-      #pinata-paradise .visual-pinata-paradise > img {
-        width: min(78%, 330px);
-        height: 76%;
-        padding: 0;
-        object-fit: contain;
-        filter: drop-shadow(0 8px 18px rgba(79, 34, 63, .15));
-      }
-      #pinata-paradise .project-kind { z-index: 1; }
-
-      /* Lash Mood: centered cinematic cover lift, scoped to Work. */
-      #lashmood .lashmood-brand-cover {
-        display: block;
-        isolation: isolate;
-        background: #f9e4d7;
-        border-color: #d9a28d70;
-        cursor: pointer;
-      }
-      #lashmood .lashmood-brand-cover > .lashmood-cover-base {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-        transform: none;
-        filter: none;
-        transition: filter .4s ease;
-      }
-      #lashmood .lashmood-cover-lift {
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        pointer-events: none;
-        background: url('assets/lashmood-work-cover.webp') center / cover no-repeat;
-        -webkit-mask-image: radial-gradient(ellipse 85% 93% at 50% 49%, #000 55%, transparent 88%);
-        mask-image: radial-gradient(ellipse 85% 93% at 50% 49%, #000 55%, transparent 88%);
-        opacity: 0;
-        transform: scale(1);
-        transition: transform .45s cubic-bezier(.2,.75,.2,1), opacity .3s ease, filter .4s ease;
-      }
-      #lashmood .lashmood-brand-cover:is(:hover,:focus-visible) > .lashmood-cover-base { filter: brightness(.76) saturate(.9); }
-      #lashmood .lashmood-brand-cover:is(:hover,:focus-visible) .lashmood-cover-lift { opacity: 1; transform: scale(1.045); filter: brightness(1.12) saturate(1.08); }
-      #lashmood .project-kind { z-index: 2; }
-      #lashmood .lashmood-brand-cover:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
-      @media (max-width: 420px) {
-        #lashmood .lashmood-brand-cover > .lashmood-cover-base { object-fit: contain; }
-        #lashmood .lashmood-cover-lift { background-size: contain; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        #lashmood .lashmood-brand-cover > .lashmood-cover-base,
-        #lashmood .lashmood-cover-lift { transition: none; }
-        #lashmood .lashmood-brand-cover:is(:hover,:focus-visible) .lashmood-cover-lift { transform: none; }
-      }
-    </style>
+    <link rel="stylesheet" href="styles.css?v=20261216-css-consolidated" />
+    
     <script src="script.js?v=20261216-tech-qa" defer></script>
   </head>
   <body
@@ -216,8 +151,8 @@
         </div>
         <div class="project-grid">
           <article class="project-card" id="red-muse" data-category="business">
-            <a class="project-visual visual-red-muse red-muse-brand-cover" href="https://chepot87.github.io/red-muse-v2/" target="_blank" rel="noopener noreferrer" aria-label="Red Muse Nail Studio">
-              <img
+            <a class="project-visual visual-red-muse red-muse-brand-cover brand-cover brand-cover--logo" href="https://chepot87.github.io/red-muse-v2/" target="_blank" rel="noopener noreferrer" aria-label="Red Muse Nail Studio">
+              <img class="cover-base"
                 src="assets/red-muse.webp"
                 alt="Custom nail artwork featured on Red Muse Nail Studio"
                 data-alt-en="Custom nail artwork featured on Red Muse Nail Studio"
@@ -226,7 +161,7 @@
                 height="800"
                 loading="lazy"
                 decoding="async"
-              /><span class="red-muse-cover-lift" aria-hidden="true"><img src="assets/red-muse-logo.png" alt="" width="1254" height="1254" loading="lazy" decoding="async" /></span><span class="project-kind"
+              /><span class="cover-lift" aria-hidden="true"><img src="assets/red-muse-logo.png" alt="" width="1254" height="1254" loading="lazy" decoding="async" /></span><span class="project-kind"
                 ><span data-en="Studio website" data-es="Web de estudio"
                   >Studio website</span
                 ></span
@@ -448,9 +383,9 @@
             </div>
           </article>
           <article class="project-card" id="country-pizza" data-category="business">
-            <a class="project-visual visual-country-pizza country-neon-cover" href="https://chepot87.github.io/Country-Pizza-Neon/" target="_blank" rel="noopener noreferrer" aria-label="Country Pizza Neon">
-              <img class="country-cover-base" src="assets/country-pizza-neon-cover.webp" alt="Country Pizza Sport Bar neon brand artwork" data-alt-en="Country Pizza Sport Bar neon brand artwork" data-alt-es="Portada de Country Pizza Sport Bar en neón" width="1200" height="800" loading="lazy" decoding="async" />
-              <span class="country-cover-lift" aria-hidden="true"></span>
+            <a class="project-visual visual-country-pizza country-neon-cover brand-cover brand-cover--feather" href="https://chepot87.github.io/Country-Pizza-Neon/" target="_blank" rel="noopener noreferrer" aria-label="Country Pizza Neon">
+              <img class="cover-base" src="assets/country-pizza-neon-cover.webp" alt="Country Pizza Sport Bar neon brand artwork" data-alt-en="Country Pizza Sport Bar neon brand artwork" data-alt-es="Portada de Country Pizza Sport Bar en neón" width="1200" height="800" loading="lazy" decoding="async" />
+              <span class="cover-lift" aria-hidden="true"></span>
               <span class="project-kind"><span data-en="Hospitality website" data-es="Web de restaurante y bar">Hospitality website</span></span>
             </a>
             <div class="project-copy">
@@ -470,9 +405,9 @@
             </div>
           </article>
           <article class="project-card" id="lovely-dog-care" data-category="business">
-            <a class="project-visual visual-lovely-dog-care lovely-brand-cover" href="https://chepot87.github.io/lovely-dog-care-v2/" target="_blank" rel="noopener noreferrer" aria-label="Lovely Dog Care">
-              <img class="lovely-cover-base" src="assets/lovely-dog-care-cover.webp" alt="Lovely Dog Care watercolor brand artwork with three dogs in a mint green vehicle" data-alt-en="Lovely Dog Care watercolor brand artwork with three dogs in a mint green vehicle" data-alt-es="Portada de Lovely Dog Care en acuarela con tres perros en un vehículo verde menta" width="1200" height="800" loading="lazy" decoding="async" />
-              <span class="lovely-cover-lift" aria-hidden="true"></span>
+            <a class="project-visual visual-lovely-dog-care lovely-brand-cover brand-cover brand-cover--feather" href="https://chepot87.github.io/lovely-dog-care-v2/" target="_blank" rel="noopener noreferrer" aria-label="Lovely Dog Care">
+              <img class="cover-base" src="assets/lovely-dog-care-cover.webp" alt="Lovely Dog Care watercolor brand artwork with three dogs in a mint green vehicle" data-alt-en="Lovely Dog Care watercolor brand artwork with three dogs in a mint green vehicle" data-alt-es="Portada de Lovely Dog Care en acuarela con tres perros en un vehículo verde menta" width="1200" height="800" loading="lazy" decoding="async" />
+              <span class="cover-lift" aria-hidden="true"></span>
               <span class="project-kind"><span data-en="Service business demo" data-es="Demo de negocio de servicios">Service business demo</span></span>
             </a>
             <div class="project-copy">
@@ -524,9 +459,9 @@
             </div>
           </article>
           <article class="project-card" id="icqa" data-category="tools">
-            <a class="project-visual visual-icqa audit-brand-cover" href="https://chepot87.github.io/Inventory-Audit-V2/" target="_blank" rel="noopener noreferrer" aria-label="Inventory Audit V2 by Norvak">
-              <img class="audit-cover-base" src="assets/inventory-audit-cover.webp" alt="Inventory Audit V2 by Norvak artwork with a package and neon green checkmark in a warehouse" data-alt-en="Inventory Audit V2 by Norvak artwork with a package and neon green checkmark in a warehouse" data-alt-es="Portada de Inventory Audit V2 by Norvak con una caja y un símbolo de verificación verde neón en un almacén" width="1200" height="800" loading="lazy" decoding="async" />
-              <span class="audit-cover-lift" aria-hidden="true"></span>
+            <a class="project-visual visual-icqa audit-brand-cover brand-cover brand-cover--feather" href="https://chepot87.github.io/Inventory-Audit-V2/" target="_blank" rel="noopener noreferrer" aria-label="Inventory Audit V2 by Norvak">
+              <img class="cover-base" src="assets/inventory-audit-cover.webp" alt="Inventory Audit V2 by Norvak artwork with a package and neon green checkmark in a warehouse" data-alt-en="Inventory Audit V2 by Norvak artwork with a package and neon green checkmark in a warehouse" data-alt-es="Portada de Inventory Audit V2 by Norvak con una caja y un símbolo de verificación verde neón en un almacén" width="1200" height="800" loading="lazy" decoding="async" />
+              <span class="cover-lift" aria-hidden="true"></span>
               <span class="project-kind"><span data-en="Inventory audit app" data-es="App de auditoría de inventario">Inventory audit app</span></span>
             </a>
             <div class="project-copy">
@@ -597,9 +532,9 @@
             </div>
           </article>
           <article class="project-card" id="barista-rafa" data-category="business">
-            <a class="project-visual visual-barista-rafa barista-brand-cover" href="https://chepot87.github.io/Barista-Rafa/" target="_blank" rel="noopener noreferrer" aria-label="Barista Rafa">
-              <img class="barista-cover-base" src="assets/barista-rafa-cover.webp" alt="Barista Rafa coffee culture artwork" data-alt-en="Barista Rafa coffee culture artwork" data-alt-es="Portada de Barista Rafa inspirada en la cultura del café" loading="lazy" decoding="async" />
-              <span class="barista-cover-lift" aria-hidden="true"><img src="assets/barista-rafa-logo.webp" alt="" width="1350" height="1350" loading="lazy" decoding="async" /></span>
+            <a class="project-visual visual-barista-rafa barista-brand-cover brand-cover brand-cover--logo brand-cover--positioned" href="https://chepot87.github.io/Barista-Rafa/" target="_blank" rel="noopener noreferrer" aria-label="Barista Rafa">
+              <img class="cover-base" src="assets/barista-rafa-cover.webp" alt="Barista Rafa coffee culture artwork" data-alt-en="Barista Rafa coffee culture artwork" data-alt-es="Portada de Barista Rafa inspirada en la cultura del café" loading="lazy" decoding="async" />
+              <span class="cover-lift" aria-hidden="true"><img src="assets/barista-rafa-logo.webp" alt="" width="1350" height="1350" loading="lazy" decoding="async" /></span>
               <span class="project-kind"><span data-en="Personal brand website" data-es="Web de marca personal">Personal brand website</span></span>
             </a>
             <div class="project-copy">
@@ -619,9 +554,9 @@
             </div>
           </article>
           <article class="project-card" id="property-manager" data-category="tools">
-            <a class="project-visual visual-property-manager property-brand-cover" href="https://chepot87.github.io/Norvak-Property-manager/" target="_blank" rel="noopener noreferrer" aria-label="Norvak Property Manager">
-              <img class="property-cover-base" src="assets/property-manager-cover.webp" alt="Property Manager by Norvak artwork with a metallic building and key emblem in a residential courtyard" data-alt-en="Property Manager by Norvak artwork with a metallic building and key emblem in a residential courtyard" data-alt-es="Portada de Property Manager by Norvak con un emblema metálico de edificios y una llave en un patio residencial" width="1200" height="800" loading="lazy" decoding="async" />
-              <span class="property-cover-lift" aria-hidden="true"></span>
+            <a class="project-visual visual-property-manager property-brand-cover brand-cover brand-cover--feather" href="https://chepot87.github.io/Norvak-Property-manager/" target="_blank" rel="noopener noreferrer" aria-label="Norvak Property Manager">
+              <img class="cover-base" src="assets/property-manager-cover.webp" alt="Property Manager by Norvak artwork with a metallic building and key emblem in a residential courtyard" data-alt-en="Property Manager by Norvak artwork with a metallic building and key emblem in a residential courtyard" data-alt-es="Portada de Property Manager by Norvak con un emblema metálico de edificios y una llave en un patio residencial" width="1200" height="800" loading="lazy" decoding="async" />
+              <span class="cover-lift" aria-hidden="true"></span>
               <span class="project-kind"><span data-en="Property management app" data-es="App de gestión de propiedades">Property management app</span></span>
             </a>
             <div class="project-copy">
@@ -642,9 +577,9 @@
             </div>
           </article>
           <article class="project-card" id="lashmood" data-category="business">
-            <a class="project-visual visual-lashmood lashmood-brand-cover" href="https://chepot87.github.io/Lashmood-Beauty-Lab/" target="_blank" rel="noopener noreferrer" aria-label="Lash Mood Beauty Lab">
-              <img class="lashmood-cover-base" src="assets/lashmood-work-cover.webp" alt="Lash Mood Beauty Lab logo on a soft blush floral background" data-alt-en="Lash Mood Beauty Lab logo on a soft blush floral background" data-alt-es="Logo de Lash Mood Beauty Lab sobre un fondo floral rosa suave" width="1200" height="800" loading="lazy" decoding="async" />
-              <span class="lashmood-cover-lift" aria-hidden="true"></span>
+            <a class="project-visual visual-lashmood lashmood-brand-cover brand-cover brand-cover--feather" href="https://chepot87.github.io/Lashmood-Beauty-Lab/" target="_blank" rel="noopener noreferrer" aria-label="Lash Mood Beauty Lab">
+              <img class="cover-base" src="assets/lashmood-work-cover.webp" alt="Lash Mood Beauty Lab logo on a soft blush floral background" data-alt-en="Lash Mood Beauty Lab logo on a soft blush floral background" data-alt-es="Logo de Lash Mood Beauty Lab sobre un fondo floral rosa suave" width="1200" height="800" loading="lazy" decoding="async" />
+              <span class="cover-lift" aria-hidden="true"></span>
               <span class="project-kind"><span data-en="Beauty studio website" data-es="Web de estudio de belleza">Beauty studio website</span></span>
             </a>
             <div class="project-copy">

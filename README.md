@@ -69,7 +69,7 @@ In VS Code, install the recommended **Live Server** extension, right-click `inde
 ## Editing guide
 
 - **Words on the page:** edit the relevant `.html` file. Bilingual elements use `data-en` and `data-es`; update both, plus the visible English fallback text. The message composer’s labels and generated text live in `script.js`.
-- **Colors, fonts, spacing, and backgrounds:** edit `styles.css`. The palette variables are near the top.
+- **Colors, fonts, spacing, and backgrounds:** edit `styles.css`. The palette and appearance tokens are near the top. Portfolio covers share `.brand-cover`, `.cover-base` and `.cover-lift`; use the feather or logo variant and set card-specific artwork/motion variables in the stylesheet. The experiment and service cards share the same component.
 - **Logo and project images:** replace the matching files in `assets/`, or update their paths in the HTML.
 - **Navigation, language, filters, and contact behavior:** edit `script.js`.
 
