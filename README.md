@@ -1,5 +1,12 @@
 # Norvak Web · V3
 
+## Project links
+
+- GitHub (public): https://github.com/Chepot87/Norvak-Web-V3
+- Cloudflare (Live): https://norvakweb.com/
+- Cloudflare Pages: https://norvak-web-v3.pages.dev/
+
+
 **Independent web design and front-end development by José Cortés.**
 
 Modern, functional websites that load fast and feel good.
@@ -10,7 +17,7 @@ This repository contains the editable source for the third version of my portfol
 
 ## Project status
 
-**Live on GitHub Pages: https://chepot87.github.io/Norvak-Web-V3/**
+**GitHub Pages alternate deployment: https://chepot87.github.io/Norvak-Web-V3/**
 
 The existing five-page Norvak website has been imported as the starting point for V3, including its styles, bilingual interactions, project images, transparent logo assets, and self-hosted font. Further design changes can now be made directly in this repository.
 
