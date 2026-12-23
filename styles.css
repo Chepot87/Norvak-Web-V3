@@ -2583,3 +2583,9 @@ body[data-page="contact.html"] {
 
 /* Cross-browser decorative symbols */
 .norvak-symbol { display: inline-block; width: 1em; height: 1em; vertical-align: -0.125em; flex-shrink: 0; overflow: visible; }
+
+/* Home: reuse the original founder artwork without changing the About portrait. */
+.about-home-portrait {
+  width: min(100%, 380px);
+  justify-self: center;
+}
