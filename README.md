@@ -3,8 +3,8 @@
 ## Project links
 
 - GitHub (public): https://github.com/Chepot87/Norvak-Web-V3
-- Cloudflare (Live): https://norvakweb.com/
-- Cloudflare Pages: https://norvak-web-v3.pages.dev/
+- Cloudflare (Live / canonical): https://norvakweb.com/
+- Cloudflare Pages (alternate host): https://norvak-web-v3.pages.dev/
 
 
 **Independent web design and front-end development by José Cortés.**
@@ -91,7 +91,7 @@ python3 tools/norvak_qa.py
 
 Review affected interactions, desktop/mobile layouts, keyboard navigation and both languages. External availability and message delivery require separate checks. See [QA scope](docs/QA.md).
 
-Page canonical URLs and social metadata use the V3 GitHub Pages address. Keep them aligned if the production domain changes.
+Page canonical URLs and social metadata use the production domain `https://norvakweb.com/`. Cloudflare Pages serves the four secondary pages at extensionless URLs (`/work`, `/services`, `/about`, `/contact`); the repository retains their `.html` filenames and relative navigation for compatibility with GitHub Pages and local preview. Keep these metadata and sitemap URLs aligned with the production domain.
 
 ## Selected projects
 
@@ -122,4 +122,4 @@ No open-source license has been selected for this project. Brand artwork and pro
 
 ## Discovery
 
-The project sitemap lists the five canonical pages. The project-path `robots.txt` points to it; crawlers read robots rules at the hostname root, not a project subdirectory. Hostname-wide policy is outside this repository.
+The sitemap lists the five canonical production URLs. On `norvakweb.com`, the root `robots.txt` points to `https://norvakweb.com/sitemap.xml`. On the alternate GitHub Pages project path, this file is not the hostname-root robots policy. Keep the existing alternate deployment separate from the canonical domain.
