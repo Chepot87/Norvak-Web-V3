@@ -569,13 +569,13 @@ p {
   object-fit: contain;
   padding: 0;
 }
-/* Country Pizza: original artwork on a restrained, warm brand backdrop. */
+/* Country Pizza: original logo over the Puerto Rican flag from the project website. */
 .visual-country-pizza.country-logo-cover {
   display: grid;
   place-items: center;
   isolation: isolate;
-  background: radial-gradient(ellipse at 50% 42%, #fff9ed, #ead9c1);
-  border-color: #d7b98f55;
+  background: #080a12 url('assets/country-pizza-flag-background.webp') center / cover no-repeat;
+  border-color: #a07c6345;
   cursor: pointer;
 }
 .visual-country-pizza.country-logo-cover > .country-logo-mark {
